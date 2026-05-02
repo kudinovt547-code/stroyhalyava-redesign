@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Стройхалява — Маркетплейс строительных товаров по остаточной цене</title>
+<meta name="description" content="Маркетплейс строительных товаров по остаточной цене. Продавай быстро. Покупай выгодно. Даём второй шанс неиспользованным стройматериалам." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0e12;
+    --bg-2:#11141a;
+    --surface:#161a22;
+    --surface-2:#1c2230;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#eef1f6;
+    --muted:#a3acba;
+    --accent:#ff7a18;
+    --accent-2:#ffb547;
+    --accent-3:#ffe27a;
+    --good:#7be0a4;
+    --radius:18px;
+    --radius-lg:28px;
+    --container:1240px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4{font-family:"Unbounded","Manrope",sans-serif;font-weight:800;letter-spacing:-.02em;margin:0}
+  p{margin:0;color:var(--muted);line-height:1.6}
+  ::selection{background:var(--accent);color:#0b0d12}
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+  /* ===== Header ===== */
+  .header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(14px);
+    background:rgba(12,14,18,.7);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;font-family:"Unbounded";font-weight:800;font-size:18px;letter-spacing:.02em}
+  .logo-mark{
+    width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;color:#1a0f02;font-family:"Unbounded";font-weight:900;font-size:18px;
+    box-shadow:0 6px 24px rgba(255,122,24,.35),inset 0 -4px 0 rgba(0,0,0,.15);
+  }
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14px;transition:.2s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .burger{display:none;background:none;border:1px solid var(--line-2);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer}
+  .burger span{display:block;width:18px;height:2px;background:currentColor;margin:3px auto;border-radius:2px}
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 22px;border-radius:14px;font-weight:700;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:.2s transform,.2s background,.2s box-shadow,.2s border-color;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#1a0f02;
+    box-shadow:0 10px 30px rgba(255,122,24,.35),inset 0 -3px 0 rgba(0,0,0,.18);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,122,24,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line-2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+  .btn-sm{padding:10px 14px;font-size:13.5px;border-radius:10px}
+  .btn .arrow{transition:.2s}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:96px 0 80px;overflow:hidden}
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;
+  }
+  .hero::before{width:520px;height:520px;background:radial-gradient(closest-side,rgba(255,122,24,.55),transparent);top:-160px;left:-120px}
+  .hero::after{width:560px;height:560px;background:radial-gradient(closest-side,rgba(255,181,71,.35),transparent);bottom:-220px;right:-120px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.03);color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,24,.2)}
+  h1.hero-title{
+    font-size:clamp(40px,7vw,84px);line-height:.95;margin:22px 0 18px;
+  }
+  .hero-title .accent{
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{font-size:clamp(16px,1.4vw,19px);max-width:560px;color:#cdd3dd}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:560px}
+  .stat{padding:18px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line)}
+  .stat .num{font-family:"Unbounded";font-weight:800;font-size:24px;letter-spacing:-.02em}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+  /* ===== Hero card mock ===== */
+  .hero-art{
+    position:relative;aspect-ratio:1/1.05;border-radius:var(--radius-lg);
+    background:radial-gradient(120% 120% at 0% 0%,rgba(255,122,24,.18),transparent 55%),linear-gradient(180deg,#171b23,#0f1218);
+    border:1px solid var(--line-2);overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  .hero-art .grid-bg{
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:40px 40px;
+    mask-image:radial-gradient(closest-side at 60% 40%,#000 30%,transparent 80%);
+  }
+  .float-card{
+    position:absolute;background:rgba(20,24,32,.85);backdrop-filter:blur(8px);
+    border:1px solid var(--line-2);border-radius:18px;padding:14px 16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .fc-1{top:8%;left:8%;animation-delay:.2s}
+  .fc-2{top:42%;right:6%;animation-delay:1s}
+  .fc-3{bottom:8%;left:14%;animation-delay:1.6s}
+  .fc-title{font-weight:700;font-size:14px}
+  .fc-meta{color:var(--muted);font-size:12px;margin-top:2px}
+  .fc-price{margin-top:8px;display:flex;align-items:center;gap:8px}
+  .fc-old{text-decoration:line-through;color:#6f7a8a;font-size:12px}
+  .fc-new{font-family:"Unbounded";font-weight:800;font-size:16px;color:var(--accent-2)}
+  .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .badge-good{background:rgba(123,224,164,.12);color:var(--good);border:1px solid rgba(123,224,164,.25)}
+  .badge-warm{background:rgba(255,122,24,.12);color:var(--accent-2);border:1px solid rgba(255,181,71,.3)}
+
+  /* ===== Sections common ===== */
+  section{padding:96px 0;position:relative}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(28px,3.6vw,48px);line-height:1.05}
+  .sec-head .lead{max-width:520px;color:#cdd3dd}
+
+  /* ===== Mission ===== */
+  .mission{background:linear-gradient(180deg,transparent, rgba(255,255,255,.02))}
+  .mission-card{
+    border-radius:var(--radius-lg);
+    padding:56px;
+    background:
+      radial-gradient(80% 120% at 100% 0%,rgba(255,122,24,.18),transparent 60%),
+      linear-gradient(180deg,var(--surface),var(--bg-2));
+    border:1px solid var(--line);
+    display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+  }
+  .mission-card h2{font-size:clamp(28px,3.4vw,46px)}
+  .mission-points{display:grid;gap:14px}
+  .mp{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .mp-ic{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1a0f02;font-weight:900}
+  .mp h4{font-family:"Manrope";font-weight:700;font-size:15px;margin-bottom:2px}
+  .mp p{font-size:14px}
+
+  /* ===== Steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{
+    position:relative;border-radius:var(--radius);
+    padding:28px 24px;background:var(--surface);border:1px solid var(--line);
+    transition:.25s transform,.25s border-color,.25s background;
+  }
+  .step:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.4);background:linear-gradient(180deg,var(--surface),#1a2030)}
+  .step .n{
+    font-family:"Unbounded";font-weight:900;font-size:42px;line-height:1;
+    background:linear-gradient(135deg,var(--accent),var(--accent-3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;
+  }
+  .step h4{font-size:18px;margin-bottom:8px}
+  .step p{font-size:14.5px}
+
+  /* ===== Action cards ===== */
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .action{
+    position:relative;overflow:hidden;border-radius:var(--radius-lg);
+    padding:32px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),var(--bg-2));
+    min-height:260px;display:flex;flex-direction:column;justify-content:space-between;
+    transition:.25s transform,.25s border-color;
+  }
+  .action:hover{transform:translateY(-4px);border-color:var(--line-2)}
+  .action.featured{
+    background:
+      radial-gradient(120% 120% at 0% 0%,rgba(255,122,24,.25),transparent 55%),
+      linear-gradient(180deg,#1a1208,#0f0c08);
+    border-color:rgba(255,181,71,.35);
+  }
+  .action h3{font-size:24px;margin-bottom:10px}
+  .action p{margin-bottom:24px}
+  .action .ic{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-2);font-size:22px;margin-bottom:18px;
+  }
+  .action.featured .ic{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1a0f02;border-color:transparent}
+
+  /* ===== Form / Required info ===== */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .info-card{
+    border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);
+    padding:18px 18px 18px 60px;position:relative;
+    display:flex;flex-direction:column;justify-content:center;min-height:84px;
+    transition:.25s border-color,.25s transform;
+  }
+  .info-card:hover{border-color:rgba(255,181,71,.35);transform:translateY(-2px)}
+  .info-card .num{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(255,122,24,.12);color:var(--accent-2);font-family:"Unbounded";font-weight:800;font-size:14px;border:1px solid rgba(255,181,71,.25);
+  }
+  .info-card h5{font-family:"Manrope";font-weight:700;font-size:15px;margin:0 0 2px}
+  .info-card p{font-size:13.5px}
+
+  /* ===== FAQ ===== */
+  .faq{display:grid;gap:10px}
+  details.q{
+    border-radius:14px;background:var(--surface);border:1px solid var(--line);
+    padding:18px 22px;transition:.2s;
+  }
+  details.q[open]{border-color:rgba(255,181,71,.35);background:linear-gradient(180deg,var(--surface),#1a2030)}
+  details.q summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
+    font-weight:700;font-size:17px;
+  }
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .chev{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-2);transition:.25s transform,.25s background;flex-shrink:0;
+  }
+  details.q[open] summary .chev{transform:rotate(45deg);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1a0f02;border-color:transparent}
+  details.q .a{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.65}
+  details.q .a strong{color:var(--text)}
+
+  /* ===== CTA banner ===== */
+  .cta-banner{
+    border-radius:var(--radius-lg);overflow:hidden;
+    background:
+      radial-gradient(60% 120% at 100% 0%,rgba(255,181,71,.35),transparent 60%),
+      radial-gradient(60% 120% at 0% 100%,rgba(255,122,24,.4),transparent 60%),
+      linear-gradient(135deg,#1a1208,#0f0c08);
+    border:1px solid rgba(255,181,71,.3);
+    padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+  }
+  .cta-banner h2{font-size:clamp(26px,3vw,40px);line-height:1.05}
+  .cta-banner p{margin-top:12px;color:#e7c79a}
+  .cta-banner .btn-primary{justify-self:end}
+
+  /* ===== Contacts ===== */
+  .contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .contact{
+    border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--surface);
+    display:flex;gap:14px;align-items:center;transition:.25s border-color,.25s transform;
+  }
+  .contact:hover{border-color:rgba(255,181,71,.35);transform:translateY(-2px)}
+  .contact .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,122,24,.12);color:var(--accent-2);border:1px solid rgba(255,181,71,.25);font-size:20px}
+  .contact .lbl{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .contact .val{font-weight:700;font-size:16px;margin-top:2px;word-break:break-word}
+
+  /* ===== Footer ===== */
+  footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:80px;background:var(--bg-2)}
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+  .foot h6{font-family:"Manrope";font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 14px}
+  .foot a{display:block;color:#cdd3dd;font-size:14px;padding:6px 0;transition:.2s}
+  .foot a:hover{color:var(--accent-2)}
+  .legal{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--muted);font-size:13px}
+  .socials{display:flex;gap:10px;margin-top:14px}
+  .social{
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+    display:grid;place-items:center;font-weight:800;font-size:13px;font-family:"Unbounded";letter-spacing:.04em;
+    transition:.2s;color:var(--text);
+  }
+  .social:hover{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1a0f02;border-color:transparent}
+
+  /* ===== Catalog ===== */
+  .catalog-toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:28px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.03);color:var(--muted);font-weight:600;font-size:13.5px;cursor:pointer;
+    transition:.2s;
+  }
+  .chip:hover{color:var(--text);border-color:rgba(255,255,255,.28)}
+  .chip.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#1a0f02;border-color:transparent;
+    box-shadow:0 8px 22px rgba(255,122,24,.32);
+  }
+  .chip .count{opacity:.7;margin-left:4px;font-weight:500}
+
+  .sort{
+    display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+  }
+
+  .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .product{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    transition:.25s transform,.25s border-color,.25s box-shadow;
+  }
+  .product:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.4);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .product .thumb{
+    position:relative;aspect-ratio:4/3;overflow:hidden;
+    display:grid;place-items:center;
+  }
+  .product .thumb svg{width:62%;height:62%;opacity:.95;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}
+  .product .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.4));
+    pointer-events:none;
+  }
+  .thumb.t-tile{background:radial-gradient(120% 120% at 100% 0%,#3a4a6b,#1a2236)}
+  .thumb.t-laminate{background:radial-gradient(120% 120% at 0% 100%,#6b4a2a,#2a1f15)}
+  .thumb.t-brick{background:radial-gradient(120% 120% at 100% 100%,#7a3520,#2c1610)}
+  .thumb.t-insul{background:radial-gradient(120% 120% at 0% 0%,#3a6b4a,#15281a)}
+  .thumb.t-paint{background:radial-gradient(120% 120% at 100% 0%,#6b2a5a,#1f0e1a)}
+  .thumb.t-plumb{background:radial-gradient(120% 120% at 0% 0%,#2a546b,#0f1f2a)}
+  .thumb.t-wallpaper{background:radial-gradient(120% 120% at 100% 100%,#8a6a3a,#2a1f10)}
+  .thumb.t-tools{background:radial-gradient(120% 120% at 0% 100%,#3a3a6b,#15152a)}
+  .thumb.t-roof{background:radial-gradient(120% 120% at 100% 0%,#4a2a6b,#1a102a)}
+  .thumb.t-door{background:radial-gradient(120% 120% at 0% 0%,#5a3a2a,#241710)}
+
+  .product .badges{
+    position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;
+  }
+  .product .discount{
+    position:absolute;top:12px;right:12px;z-index:2;
+    background:#0c0e12;color:var(--accent-2);
+    padding:6px 10px;border-radius:10px;
+    font-family:"Unbounded";font-weight:800;font-size:13px;
+    border:1px solid rgba(255,181,71,.35);
+  }
+  .product .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .product h4{font-family:"Manrope";font-weight:700;font-size:15.5px;line-height:1.3}
+  .product .meta{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 10px}
+  .product .meta span::before{content:"·";margin-right:8px;color:#4a5260}
+  .product .meta span:first-child::before{display:none;margin:0}
+  .product .price-row{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+  .product .price-old{text-decoration:line-through;color:#6f7a8a;font-size:13px}
+  .product .price-new{font-family:"Unbounded";font-weight:800;font-size:20px;color:var(--text)}
+  .product .price-new .unit{font-family:"Manrope";font-size:12px;color:var(--muted);font-weight:500;margin-left:2px}
+  .product .actions-row{display:flex;gap:8px;margin-top:12px}
+  .product .actions-row .btn{flex:1;padding:10px 12px;font-size:13px;border-radius:10px}
+  .product .fav{
+    width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);
+    color:var(--text);cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:.2s;
+  }
+  .product .fav:hover{background:rgba(255,122,24,.12);border-color:rgba(255,181,71,.35);color:var(--accent-2)}
+
+  .catalog-foot{display:flex;justify-content:center;margin-top:32px}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:56px 20px;border-radius:var(--radius);
+    border:1px dashed var(--line-2);color:var(--muted);
+  }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-art{max-width:560px;margin:0 auto;width:100%}
+    .mission-card{grid-template-columns:1fr;padding:36px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .actions{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+    .cta-banner{grid-template-columns:1fr;padding:32px}
+    .cta-banner .btn-primary{justify-self:start}
+    .contacts{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr;gap:28px}
+    .nav-links{display:none}
+    .burger{display:inline-grid;place-items:center}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(12,14,18,.98);padding:16px;border-bottom:1px solid var(--line)}
+    .nav-links.open a{padding:14px;border-radius:10px}
+  }
+  @media (max-width: 560px){
+    section{padding:64px 0}
+    .hero{padding:64px 0 56px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .mission-card{padding:24px}
+    .foot{grid-template-columns:1fr}
+    .float-card{display:none}
+    .nav-cta .btn-ghost{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">С</span>
+      <span>Стройхалява</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как работает</a>
+      <a href="#sales">Распродажи</a>
+      <a href="#warehouse">Выкуп склада</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#contacts">Связаться</a>
+      <a class="btn btn-primary btn-sm" href="#request">Оставить заявку <span class="arrow">→</span></a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Маркетплейс остатков стройматериалов</span>
+        <h1 class="hero-title">Продавай быстро.<br/>Покупай <span class="accent">выгодно</span>.</h1>
+        <p class="hero-sub">Маркетплейс строительных товаров по остаточной цене. Даём второй шанс неиспользованным стройматериалам — и помогаем экономить на ремонте и стройке.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#sales">Наши распродажи <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#warehouse">Выкупить склад</a>
+          <a class="btn btn-ghost" href="#search">Мы ищем материалы</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">−70%</div><div class="lbl">от рыночной цены</div></div>
+          <div class="stat"><div class="num">24/7</div><div class="lbl">приём заявок</div></div>
+          <div class="stat"><div class="num">100%</div><div class="lbl">прозрачная сделка</div></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="grid-bg"></div>
+
+        <div class="float-card fc-1">
+          <span class="badge badge-good">в наличии</span>
+          <div class="fc-title" style="margin-top:8px">Плитка керамогранит</div>
+          <div class="fc-meta">28 м² · СПб, Приморский</div>
+          <div class="fc-price"><span class="fc-old">42 000 ₽</span><span class="fc-new">15 400 ₽</span></div>
+        </div>
+
+        <div class="float-card fc-2">
+          <span class="badge badge-warm">остаток</span>
+          <div class="fc-title" style="margin-top:8px">Кирпич облицовочный</div>
+          <div class="fc-meta">3 поддона · самовывоз</div>
+          <div class="fc-price"><span class="fc-old">68 000 ₽</span><span class="fc-new">29 900 ₽</span></div>
+        </div>
+
+        <div class="float-card fc-3">
+          <span class="badge badge-good">новое</span>
+          <div class="fc-title" style="margin-top:8px">Ламинат 33 класс</div>
+          <div class="fc-meta">14 м² · в упаковке</div>
+          <div class="fc-price"><span class="fc-old">19 800 ₽</span><span class="fc-new">7 400 ₽</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="container">
+      <div class="mission-card reveal">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Наша миссия</span>
+          <h2 style="margin:18px 0 14px">Даём второй шанс неиспользованным стройматериалам</h2>
+          <p>После любой стройки или ремонта остаются лишние материалы — плитка, обои, ламинат, кирпич, утеплитель. Мы соединяем тех, у кого они лежат без дела, с теми, кому они нужны прямо сейчас. Продавец освобождает склад и возвращает часть денег. Покупатель получает товар по цене значительно ниже магазинной.</p>
+        </div>
+        <div class="mission-points">
+          <div class="mp">
+            <div class="mp-ic">₽</div>
+            <div>
+              <h4>До −70% от цены магазина</h4>
+              <p>Остаточная цена — реальная экономия на ремонте без потери в качестве.</p>
+            </div>
+          </div>
+          <div class="mp">
+            <div class="mp-ic">⚡</div>
+            <div>
+              <h4>Быстрая продажа</h4>
+              <p>Размещение заявки занимает считаные минуты. Покупатели уже ищут.</p>
+            </div>
+          </div>
+          <div class="mp">
+            <div class="mp-ic">♻︎</div>
+            <div>
+              <h4>Меньше отходов</h4>
+              <p>Каждый проданный остаток — это материал, который не уехал на свалку.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Каталог остатков</h2>
+        <p class="lead">Реальные лоты по остаточной цене — со скидкой до 70% от магазина. Обновляется каждый день.</p>
+      </div>
+
+      <div class="catalog-toolbar reveal">
+        <div class="chips" id="chips">
+          <button class="chip active" data-cat="all">Все<span class="count" id="count-all"></span></button>
+          <button class="chip" data-cat="tile">Плитка</button>
+          <button class="chip" data-cat="laminate">Ламинат</button>
+          <button class="chip" data-cat="brick">Кирпич</button>
+          <button class="chip" data-cat="insul">Утеплитель</button>
+          <button class="chip" data-cat="paint">Краска</button>
+          <button class="chip" data-cat="plumb">Сантехника</button>
+          <button class="chip" data-cat="wallpaper">Обои</button>
+          <button class="chip" data-cat="door">Двери</button>
+          <button class="chip" data-cat="tools">Инструмент</button>
+        </div>
+        <div class="sort">⇅ По выгоде</div>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <!-- 1 Tile -->
+        <article class="product reveal" data-cat="tile">
+          <div class="thumb t-tile">
+            <svg viewBox="0 0 100 100" fill="none"><defs><pattern id="p1" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="18" height="18" x="1" y="1" rx="1.5" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.35)" stroke-width=".6"/></pattern></defs><rect width="100" height="100" fill="url(#p1)"/></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">в наличии</span></div>
+          <div class="discount">−63%</div>
+          <div class="body">
+            <h4>Керамогранит Italon Charme 60×60</h4>
+            <div class="meta"><span>28 м²</span><span>в упаковке</span><span>СПб, Приморский</span></div>
+            <div class="price-row">
+              <span class="price-old">42 000 ₽</span>
+              <span class="price-new">15 400 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 Laminate -->
+        <article class="product reveal" data-cat="laminate">
+          <div class="thumb t-laminate">
+            <svg viewBox="0 0 100 100"><g stroke="rgba(255,255,255,.25)" stroke-width=".5"><rect x="6" y="14" width="88" height="14" rx="1.5" fill="rgba(255,255,255,.1)"/><rect x="6" y="32" width="88" height="14" rx="1.5" fill="rgba(255,255,255,.06)"/><rect x="6" y="50" width="88" height="14" rx="1.5" fill="rgba(255,255,255,.12)"/><rect x="6" y="68" width="88" height="14" rx="1.5" fill="rgba(255,255,255,.07)"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−62%</div>
+          <div class="body">
+            <h4>Ламинат Quick-Step 33 класс, дуб</h4>
+            <div class="meta"><span>14 м²</span><span>в упаковке</span><span>Москва, ЗАО</span></div>
+            <div class="price-row">
+              <span class="price-old">19 800 ₽</span>
+              <span class="price-new">7 400 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 Brick -->
+        <article class="product reveal" data-cat="brick">
+          <div class="thumb t-brick">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.16)" stroke="rgba(0,0,0,.3)" stroke-width=".4"><rect x="6"  y="20" width="22" height="10" rx="1"/><rect x="30" y="20" width="22" height="10" rx="1"/><rect x="54" y="20" width="22" height="10" rx="1"/><rect x="78" y="20" width="16" height="10" rx="1"/><rect x="6"  y="32" width="14" height="10" rx="1"/><rect x="22" y="32" width="22" height="10" rx="1"/><rect x="46" y="32" width="22" height="10" rx="1"/><rect x="70" y="32" width="22" height="10" rx="1"/><rect x="6"  y="44" width="22" height="10" rx="1"/><rect x="30" y="44" width="22" height="10" rx="1"/><rect x="54" y="44" width="22" height="10" rx="1"/><rect x="78" y="44" width="16" height="10" rx="1"/><rect x="6"  y="56" width="14" height="10" rx="1"/><rect x="22" y="56" width="22" height="10" rx="1"/><rect x="46" y="56" width="22" height="10" rx="1"/><rect x="70" y="56" width="22" height="10" rx="1"/><rect x="6"  y="68" width="22" height="10" rx="1"/><rect x="30" y="68" width="22" height="10" rx="1"/><rect x="54" y="68" width="22" height="10" rx="1"/><rect x="78" y="68" width="16" height="10" rx="1"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-warm">остаток</span></div>
+          <div class="discount">−56%</div>
+          <div class="body">
+            <h4>Кирпич облицовочный Recke терракот</h4>
+            <div class="meta"><span>3 поддона</span><span>самовывоз</span><span>Лен.обл., Всеволожск</span></div>
+            <div class="price-row">
+              <span class="price-old">68 000 ₽</span>
+              <span class="price-new">29 900 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 Insul -->
+        <article class="product reveal" data-cat="insul">
+          <div class="thumb t-insul">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.3)" stroke-width=".5"><rect x="10" y="22" width="80" height="18" rx="3"/><rect x="10" y="44" width="80" height="18" rx="3"/><rect x="10" y="66" width="80" height="18" rx="3"/></g><g stroke="rgba(255,255,255,.35)" stroke-width=".4" stroke-dasharray="2 2"><path d="M14 31h72M14 53h72M14 75h72"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−45%</div>
+          <div class="body">
+            <h4>Утеплитель ROCKWOOL Лайт Баттс</h4>
+            <div class="meta"><span>12 упак.</span><span>в плёнке</span><span>СПб, Выборгский</span></div>
+            <div class="price-row">
+              <span class="price-old">21 600 ₽</span>
+              <span class="price-new">11 880 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 Paint -->
+        <article class="product reveal" data-cat="paint">
+          <div class="thumb t-paint">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.4)" stroke-width=".6"><rect x="32" y="22" width="36" height="56" rx="3"/><rect x="38" y="14" width="24" height="10" rx="2"/><circle cx="50" cy="50" r="10" fill="rgba(255,181,71,.6)" stroke="none"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">в наличии</span></div>
+          <div class="discount">−40%</div>
+          <div class="body">
+            <h4>Краска Tikkurila Harmony 9 л</h4>
+            <div class="meta"><span>4 ведра</span><span>не вскрыто</span><span>Москва, САО</span></div>
+            <div class="price-row">
+              <span class="price-old">18 000 ₽</span>
+              <span class="price-new">10 800 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 Plumb -->
+        <article class="product reveal" data-cat="plumb">
+          <div class="thumb t-plumb">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.4)" stroke-width=".6"><ellipse cx="50" cy="40" rx="22" ry="6"/><path d="M28 40v22c0 8 10 14 22 14s22-6 22-14V40"/><circle cx="50" cy="22" r="4"/><path d="M50 26v10"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−52%</div>
+          <div class="body">
+            <h4>Раковина Roca Gap 60 + смеситель</h4>
+            <div class="meta"><span>1 компл.</span><span>в коробке</span><span>СПб, Центральный</span></div>
+            <div class="price-row">
+              <span class="price-old">24 500 ₽</span>
+              <span class="price-new">11 700 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 Wallpaper -->
+        <article class="product reveal" data-cat="wallpaper">
+          <div class="thumb t-wallpaper">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" stroke-width=".5"><rect x="12" y="10" width="22" height="80" rx="2"/><rect x="40" y="10" width="22" height="80" rx="2"/><rect x="68" y="10" width="22" height="80" rx="2"/></g><g stroke="rgba(255,255,255,.35)" stroke-width=".5"><path d="M16 22q5 4 14 0M16 38q5 4 14 0M16 54q5 4 14 0M16 70q5 4 14 0"/><path d="M44 22q5 4 14 0M44 38q5 4 14 0M44 54q5 4 14 0M44 70q5 4 14 0"/><path d="M72 22q5 4 14 0M72 38q5 4 14 0M72 54q5 4 14 0M72 70q5 4 14 0"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-warm">остаток</span></div>
+          <div class="discount">−58%</div>
+          <div class="body">
+            <h4>Обои флизелиновые Erismann, 6 рулонов</h4>
+            <div class="meta"><span>6 рул.</span><span>не вскрыто</span><span>Москва, ЮВАО</span></div>
+            <div class="price-row">
+              <span class="price-old">9 600 ₽</span>
+              <span class="price-new">4 050 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 Door -->
+        <article class="product reveal" data-cat="door">
+          <div class="thumb t-door">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.4)" stroke-width=".6"><rect x="28" y="10" width="44" height="82" rx="2"/><rect x="34" y="18" width="32" height="22" rx="1"/><rect x="34" y="44" width="32" height="22" rx="1"/><circle cx="64" cy="76" r="2"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−48%</div>
+          <div class="body">
+            <h4>Дверь межкомнатная Profil Doors, дуб</h4>
+            <div class="meta"><span>2 шт.</span><span>в упаковке</span><span>СПб, Кировский</span></div>
+            <div class="price-row">
+              <span class="price-old">28 800 ₽</span>
+              <span class="price-new">14 900 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 Tools -->
+        <article class="product reveal" data-cat="tools">
+          <div class="thumb t-tools">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.4)" stroke-width=".6"><rect x="14" y="42" width="50" height="14" rx="2"/><rect x="62" y="36" width="22" height="26" rx="3"/><circle cx="73" cy="49" r="4"/><rect x="20" y="60" width="40" height="6" rx="2"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">б/у</span></div>
+          <div class="discount">−65%</div>
+          <div class="body">
+            <h4>Перфоратор Bosch GBH 2-26 + кейс</h4>
+            <div class="meta"><span>1 шт.</span><span>рабочий</span><span>СПб, Невский</span></div>
+            <div class="price-row">
+              <span class="price-old">14 200 ₽</span>
+              <span class="price-new">4 970 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 Tile -->
+        <article class="product reveal" data-cat="tile">
+          <div class="thumb t-tile">
+            <svg viewBox="0 0 100 100"><defs><pattern id="p2" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="12" x="1" y="1" rx="1" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" stroke-width=".5"/></pattern></defs><rect width="100" height="100" fill="url(#p2)"/></svg>
+          </div>
+          <div class="badges"><span class="badge badge-warm">остаток</span></div>
+          <div class="discount">−55%</div>
+          <div class="body">
+            <h4>Плитка настенная Kerama Marazzi 25×40</h4>
+            <div class="meta"><span>9 м²</span><span>в упаковке</span><span>Москва, ВАО</span></div>
+            <div class="price-row">
+              <span class="price-old">14 400 ₽</span>
+              <span class="price-new">6 480 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 Insul -->
+        <article class="product reveal" data-cat="insul">
+          <div class="thumb t-insul">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" stroke-width=".5"><rect x="14" y="20" width="72" height="14" rx="2"/><rect x="14" y="38" width="72" height="14" rx="2"/><rect x="14" y="56" width="72" height="14" rx="2"/><rect x="14" y="74" width="72" height="10" rx="2"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−38%</div>
+          <div class="body">
+            <h4>Пенопласт ПСБ-С-25, 50 мм</h4>
+            <div class="meta"><span>20 листов</span><span>в плёнке</span><span>Лен.обл., Гатчина</span></div>
+            <div class="price-row">
+              <span class="price-old">8 200 ₽</span>
+              <span class="price-new">5 080 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 Roof / paint -->
+        <article class="product reveal" data-cat="paint">
+          <div class="thumb t-paint">
+            <svg viewBox="0 0 100 100"><g fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.4)" stroke-width=".6"><rect x="36" y="20" width="28" height="56" rx="3"/><rect x="42" y="14" width="16" height="8" rx="1"/><circle cx="50" cy="48" r="8" fill="rgba(123,224,164,.55)" stroke="none"/></g></svg>
+          </div>
+          <div class="badges"><span class="badge badge-good">новое</span></div>
+          <div class="discount">−42%</div>
+          <div class="body">
+            <h4>Грунтовка Ceresit CT-17, 10 л</h4>
+            <div class="meta"><span>5 канистр</span><span>не вскрыто</span><span>СПб, Московский</span></div>
+            <div class="price-row">
+              <span class="price-old">12 500 ₽</span>
+              <span class="price-new">7 250 <span class="unit">₽</span></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#contacts">Купить</a>
+              <button class="fav" aria-label="В избранное">♡</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="catalog-foot reveal">
+        <a class="btn btn-ghost" href="#contacts">Показать ещё лоты <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Как пользоваться порталом?</h2>
+        <p class="lead">Простой и прозрачный путь от заявки до сделки — для покупателей и для продавцов.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">01</div>
+          <h4>Подайте заявку</h4>
+          <p>Опишите остатки или то, что хотите купить. Заполните форму или напишите нам на почту.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">02</div>
+          <h4>Размещение в каталоге</h4>
+          <p>После оферты и проверки данных товар появляется на витрине маркетплейса.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">03</div>
+          <h4>Сделка онлайн</h4>
+          <p>Покупатель оплачивает товар на сайте — мгновенно и безопасно.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">04</div>
+          <h4>Передача товара</h4>
+          <p>После оплаты на e-mail приходят контакты продавца — для согласования вывоза.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section id="sales" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Что вы можете сделать</h2>
+        <p class="lead">Три ключевых сценария — выберите подходящий и переходите к действию.</p>
+      </div>
+      <div class="actions">
+        <a class="action featured reveal" href="#request" id="warehouse">
+          <div>
+            <div class="ic">🏭</div>
+            <h3>Выкупить склад</h3>
+            <p>Закрываете объект, освобождаете площадь, переезжаете? Мы можем выкупить остатки склада единым лотом — быстро и без торга по мелочам.</p>
+          </div>
+          <span class="btn btn-primary btn-sm" style="align-self:flex-start">Оставить заявку <span class="arrow">→</span></span>
+        </a>
+
+        <a class="action reveal" href="#request" id="search">
+          <div>
+            <div class="ic">🔎</div>
+            <h3>Мы ищем материалы</h3>
+            <p>Не нашли в каталоге то, что нужно? Оставьте запрос — мы поищем и сообщим, как только появится подходящее предложение.</p>
+          </div>
+          <span class="btn btn-ghost btn-sm" style="align-self:flex-start">Оставить запрос <span class="arrow">→</span></span>
+        </a>
+
+        <a class="action reveal" href="#request">
+          <div>
+            <div class="ic">📦</div>
+            <h3>Наши распродажи</h3>
+            <p>Регулярные подборки выгодных лотов: плитка, ламинат, кирпич, утеплитель, сантехника, краска — и десятки других позиций.</p>
+          </div>
+          <span class="btn btn-ghost btn-sm" style="align-self:flex-start">Смотреть подборки <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIRED INFO -->
+  <section id="request">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Что нужно для размещения товара?</h2>
+        <p class="lead">Подпишите оферту и пришлите её копию вместе с информацией о товаре на <a style="color:var(--accent-2);text-decoration:underline" href="mailto:stroi.halyava@yandex.ru">stroi.halyava@yandex.ru</a></p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal"><span class="num">1</span><h5>Описание товара</h5><p>Что именно вы продаёте — наименование и характеристики.</p></div>
+        <div class="info-card reveal"><span class="num">2</span><h5>Фотографии</h5><p>Общий вид, крупный план, важные детали и дефекты.</p></div>
+        <div class="info-card reveal"><span class="num">3</span><h5>Количество</h5><p>В м², штуках, мешках или поддонах.</p></div>
+        <div class="info-card reveal"><span class="num">4</span><h5>Примерный вес</h5><p>Чтобы покупатель спланировал транспорт и погрузку.</p></div>
+        <div class="info-card reveal"><span class="num">5</span><h5>Состояние</h5><p>Новое или б/у, в упаковке или вскрыто.</p></div>
+        <div class="info-card reveal"><span class="num">6</span><h5>Производитель</h5><p>Бренд, артикул, коллекция (если известно).</p></div>
+        <div class="info-card reveal"><span class="num">7</span><h5>Возможность дробления</h5><p>Готовы ли продавать частями или только целиком.</p></div>
+        <div class="info-card reveal"><span class="num">8</span><h5>Цена покупки</h5><p>За сколько вы покупали изначально.</p></div>
+        <div class="info-card reveal"><span class="num">9</span><h5>Цена продажи</h5><p>За сколько готовы отдать сейчас.</p></div>
+        <div class="info-card reveal"><span class="num">10</span><h5>Адрес и район</h5><p>Где физически находится товар для самовывоза.</p></div>
+        <div class="info-card reveal" style="grid-column:span 2"><span class="num">11</span><h5>Условия самовывоза</h5><p>Подъезд транспорта, этаж, наличие лифта, возможность помощи с погрузкой.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Частые вопросы</h2>
+        <p class="lead">Если ответа нет — напишите нам, ответим лично.</p>
+      </div>
+      <div class="faq">
+        <details class="q reveal" open>
+          <summary>Как добавить свои остатки в каталог? <span class="chev">+</span></summary>
+          <div class="a">Подпишите договор-оферту и отправьте подписанный экземпляр вместе с информацией о товаре на e-mail <strong>stroi.halyava@yandex.ru</strong>. После проверки данных товар появится в каталоге.</div>
+        </details>
+        <details class="q reveal">
+          <summary>Какую информацию о товаре нужно прислать? <span class="chev">+</span></summary>
+          <div class="a">Описание, фотографии (общий вид, крупный план, детали), количество, примерный вес, состояние (новое/б/у), производителя, возможность продажи частями, цену покупки и продажи, адрес и район, а также условия самовывоза.</div>
+        </details>
+        <details class="q reveal">
+          <summary>Кто несёт ответственность за качество товара? <span class="chev">+</span></summary>
+          <div class="a">Ответственность за качество и достоверность описания несёт продавец. Площадка обеспечивает прозрачность сделки и связь между сторонами. Перед оплатой внимательно изучите фото, описание и условия.</div>
+        </details>
+        <details class="q reveal">
+          <summary>Как проходит сделка? <span class="chev">+</span></summary>
+          <div class="a">Покупатель оплачивает товар онлайн на сайте. После оплаты на e-mail приходят контакты продавца — далее стороны самостоятельно согласуют условия самовывоза или доставки и время передачи товара.</div>
+        </details>
+        <details class="q reveal">
+          <summary>Не нашли нужные материалы — что делать? <span class="chev">+</span></summary>
+          <div class="a">Оставьте заявку в разделе «Мы ищем материалы». Мы сохраним ваш запрос и сообщим, как только появится подходящее предложение от продавцов.</div>
+        </details>
+        <details class="q reveal">
+          <summary>Есть ли видеоинструкции по использованию сервиса? <span class="chev">+</span></summary>
+          <div class="a">Да, мы готовим короткие видеоинструкции, которые помогут разместить товар и оформить покупку шаг за шагом. Если возникли сложности — напишите нам, поможем лично.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Готовы освободить склад<br/>или найти материал по выгодной цене?</h2>
+          <p>Оставьте заявку — мы свяжемся с вами и подскажем следующий шаг.</p>
+        </div>
+        <a class="btn btn-primary" href="#contacts">Оставить заявку <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Контакты</h2>
+        <p class="lead">Свяжитесь любым удобным способом — отвечаем оперативно.</p>
+      </div>
+      <div class="contacts">
+        <a class="contact reveal" href="tel:+79618001570">
+          <div class="ic">☎</div>
+          <div><div class="lbl">Телефон</div><div class="val">8 961 800-15-70</div></div>
+        </a>
+        <a class="contact reveal" href="mailto:stroi.halyava@yandex.ru">
+          <div class="ic">✉</div>
+          <div><div class="lbl">E-mail</div><div class="val">stroi.halyava@yandex.ru</div></div>
+        </a>
+        <div class="contact reveal">
+          <div class="ic">👤</div>
+          <div><div class="lbl">Контактное лицо</div><div class="val">Мария Тинская</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">С</span><span>Стройхалява</span></a>
+        <p style="margin-top:14px;max-width:360px">Маркетплейс строительных товаров по остаточной цене. Продавай быстро. Покупай выгодно.</p>
+        <div class="socials">
+          <a class="social" href="#" aria-label="ВКонтакте">VK</a>
+          <a class="social" href="#" aria-label="Одноклассники">OK</a>
+          <a class="social" href="#" aria-label="MAX">MAX</a>
+        </div>
+      </div>
+      <div>
+        <h6>Разделы</h6>
+        <a href="#how">Как пользоваться</a>
+        <a href="#sales">Наши распродажи</a>
+        <a href="#warehouse">Выкупить склад</a>
+        <a href="#search">Мы ищем материалы</a>
+      </div>
+      <div>
+        <h6>Поддержка</h6>
+        <a href="#faq">Частые вопросы</a>
+        <a href="#request">Заявка на материалы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div>
+        <h6>Документы</h6>
+        <a href="#">Согласие на cookies</a>
+        <a href="#">Политика безопасности</a>
+        <a href="#">Обработка персональных данных</a>
+      </div>
+    </div>
+    <div class="legal">
+      <div>© <span id="year"></span> Стройхалява · ИП Маринович Владимир Владимирович · ИНН 780158275158</div>
+      <div>Сделано с заботой о ваших стройках 🛠</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // burger menu
+  const burger = document.getElementById('burger');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // catalog filter
+  const chips = document.querySelectorAll('#chips .chip');
+  const cards = document.querySelectorAll('#grid .product');
+  const countAll = document.getElementById('count-all');
+  if (countAll) countAll.textContent = ' ' + cards.length;
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      let visible = 0;
+      cards.forEach(card => {
+        const match = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      const grid = document.getElementById('grid');
+      let empty = grid.querySelector('.empty');
+      if (visible === 0){
+        if (!empty){
+          empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.innerHTML = 'Пока нет лотов в этой категории — оставьте заявку в разделе <a style="color:var(--accent-2);text-decoration:underline" href="#search">«Мы ищем материалы»</a>.';
+          grid.appendChild(empty);
+        }
+      } else if (empty){
+        empty.remove();
+      }
+    });
+  });
+
+  // favourite toggle
+  document.querySelectorAll('.fav').forEach(b => {
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      b.textContent = b.textContent.trim() === '♡' ? '♥' : '♡';
+      b.style.color = b.textContent.trim() === '♥' ? 'var(--accent-2)' : '';
+    });
+  });
+
+  // smooth anchor scroll offset (sticky header)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', ev => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const t = document.getElementById(id);
+      if (!t) return;
+      ev.preventDefault();
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
